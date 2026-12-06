@@ -1,0 +1,96 @@
+<header class="site-header" [class.scrolled]="isScrolled">
+  <!-- Üst İletişim & Sosyal Medya Şeridi -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-contacts">
+        <a [href]="company.phoneHref" class="top-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>{{ company.phoneDisplay }}</span>
+        </a>
+        <a [href]="company.emailHref" class="top-link hide-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>{{ company.email }}</span>
+        </a>
+        <span class="top-link hide-md">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Sultangazi / İstanbul</span>
+        </span>
+      </div>
+
+      <div class="top-socials" aria-label="Sosyal Medya">
+        <a [href]="whatsappLink" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.52 3.48A11.91 11.91 0 0 0 12.04 0C5.46 0 .1 5.35.1 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.27-1.64a11.94 11.94 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.35 11.94-11.93a11.85 11.85 0 0 0-3.47-8.42ZM12.04 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.93-9.92a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.86-9.96 9.86Z"/>
+          </svg>
+        </a>
+        <a [href]="company.instagramUrl" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <a [href]="company.linkedinUrl" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+        <a [href]="company.emailHref" title="E-posta" aria-label="E-posta">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transparan → Koyu Cam Ana Header -->
+  <div class="nav-bar">
+    <div class="container header-grid">
+      <nav class="nav-side nav-left" aria-label="Sol Menü">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Ana Sayfa</a>
+        <a routerLink="/kurumsal" routerLinkActive="active">Kurumsal</a>
+        <a routerLink="/" fragment="uretim">Üretim</a>
+      </nav>
+
+      <a routerLink="/" class="brand-center" (click)="closeMobileMenu()" aria-label="Pamukoğlu Tekstil Ana Sayfa">
+        <img src="assets/images/logo-transparent.png" alt="Pamukoğlu Tekstil" class="brand-logo" />
+      </a>
+
+      <nav class="nav-side nav-right" aria-label="Sağ Menü">
+        <a routerLink="/urunler" routerLinkActive="active">Ürünler</a>
+        <a routerLink="/" fragment="kalite">Kumaş &amp; Kalite</a>
+        <a routerLink="/iletisim" routerLinkActive="active">İletişim</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        [class.open]="mobileMenuOpen"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen"
+        aria-label="Menüyü aç veya kapat"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobil Çekmece -->
+  <div class="mobile-drawer" [class.open]="mobileMenuOpen">
+    <nav class="mobile-nav" aria-label="Mobil Menü">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobileMenu()">Ana Sayfa</a>
+      <a routerLink="/kurumsal" routerLinkActive="active" (click)="closeMobileMenu()">Kurumsal</a>
+      <a routerLink="/" fragment="uretim" (click)="closeMobileMenu()">Üretim</a>
+      <a routerLink="/urunler" routerLinkActive="active" (click)="closeMobileMenu()">Ürünler</a>
+      <a routerLink="/" fragment="kalite" (click)="closeMobileMenu()">Kumaş &amp; Kalite</a>
+      <a routerLink="/iletisim" routerLinkActive="active" (click)="closeMobileMenu()">İletişim</a>
+    </nav>
+  </div>
+</header>

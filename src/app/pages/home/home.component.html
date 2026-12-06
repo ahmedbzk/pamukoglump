@@ -1,0 +1,256 @@
+<!-- 1. FULL-VIEWPORT CINEMATIC HERO SLIDER + VISIBLE MARQUEE AT BOTTOM -->
+<section class="hero-slider" aria-label="Pamukoğlu Vitrin">
+  <div
+    class="hero-slide-bg"
+    *ngFor="let s of slides; let i = index"
+    [class.active]="i === activeSlide"
+    [style.backgroundImage]="'url(' + s.image + ')'"
+  ></div>
+  <div class="hero-vignette"></div>
+
+  <div class="container hero-stage">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow--light">{{ slides[activeSlide].eyebrow }}</p>
+      <h1>
+        {{ slides[activeSlide].titleLine1 }}<br />
+        <em>{{ slides[activeSlide].titleItalic }}</em>
+      </h1>
+      <p class="hero-desc">{{ slides[activeSlide].description }}</p>
+
+      <div class="hero-cta">
+        <a
+          [routerLink]="slides[activeSlide].ctaRoute"
+          [queryParams]="slides[activeSlide].ctaQuery || null"
+          [fragment]="slides[activeSlide].ctaFragment || undefined"
+          class="btn btn-gold"
+        >
+          {{ slides[activeSlide].ctaLabel }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+        <a routerLink="/kurumsal" class="btn btn-outline-white">
+          Marka Hikayemiz
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. INFINITE MARQUEE BRAND STRIP (İlk açılışta Hero'nun hemen alt kenarında görünür) -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group" *ngFor="let repeat of [1, 2]">
+        <span *ngFor="let text of marqueeItems">
+          {{ text }} <i>✦</i>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MARKA SÖZÜ / BRAND MANIFESTO -->
+<section class="manifesto-section section-pad" appReveal>
+  <div class="container manifesto-inner">
+    <span class="manifesto-kicker">MARKA SÖZÜMÜZ</span>
+    <blockquote>
+      “Her ilmekte emeğimiz, her dokuda doğallığımız var. Biz yalnızca kumaş dikmiyoruz;
+      <em>nesiller boyu güvenle giyilen, cilde nefes aldıran</em> kalıcı bir konfor kültürü üretiyoruz.”
+    </blockquote>
+    <div class="manifesto-sign">
+      <span class="sign-line"></span>
+      <span>Pamukoğlu Tekstil · İstanbul</span>
+      <span class="sign-line"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ASYMMETRIC MAGAZINE BENTO COLLECTION SHOWCASE -->
+<section class="bento-section section-pad" appReveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">KOLEKSİYONLAR</p>
+        <h2 class="section-title">Her Yaşa, Her Mevsime<br /><em>Özel Ürün Grupları</em></h2>
+      </div>
+      <a routerLink="/urunler" class="btn btn-outline-navy">Tüm Kataloğu Keşfet →</a>
+    </div>
+
+    <div class="bento-grid">
+      <a
+        *ngFor="let cat of bentoCategories; let i = index"
+        routerLink="/urunler"
+        [queryParams]="{ kategori: cat.id }"
+        class="bento-card"
+        [class.bento-card--large]="i < 2"
+      >
+        <img [src]="cat.image" [alt]="cat.title" loading="lazy" />
+        <div class="bento-overlay"></div>
+        <span class="bento-count">{{ cat.count }} Model</span>
+        <div class="bento-caption">
+          <h3>{{ cat.title }}</h3>
+          <p>{{ cat.caption }}</p>
+          <span class="bento-arrow">Koleksiyonu Gör →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. INTERACTIVE KUMAŞ & KALİTE ATÖLYESİ -->
+<section class="fabric-section section-pad" id="kalite" appReveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow eyebrow--light">KUMAŞ &amp; KALİTE ATÖLYESİ</p>
+        <h2 class="section-title section-title--light">Dokunun Arkasındaki <em>Ustalık</em></h2>
+      </div>
+      <div class="fabric-tabs" role="tablist">
+        <button
+          *ngFor="let tab of fabricTabs; let i = index"
+          type="button"
+          class="fabric-tab-btn"
+          [class.active]="i === activeFabricIndex"
+          (click)="activeFabricIndex = i"
+        >
+          <strong>{{ tab.title }}</strong>
+          <span>{{ tab.subtitle }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="fabric-stage">
+      <div class="fabric-media">
+        <img [src]="fabricTabs[activeFabricIndex].image" [alt]="fabricTabs[activeFabricIndex].title" />
+      </div>
+
+      <div class="fabric-details">
+        <span class="fd-sub">{{ fabricTabs[activeFabricIndex].subtitle }}</span>
+        <h3>{{ fabricTabs[activeFabricIndex].title }}</h3>
+        <p class="fd-desc">{{ fabricTabs[activeFabricIndex].description }}</p>
+
+        <div class="fd-specs">
+          <div class="fd-spec" *ngFor="let sp of fabricTabs[activeFabricIndex].specs">
+            <span>{{ sp.label }}</span>
+            <strong>{{ sp.value }}</strong>
+          </div>
+        </div>
+
+        <ul class="fd-bullets">
+          <li *ngFor="let b of fabricTabs[activeFabricIndex].bullets">{{ b }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. HORIZONTAL PRODUCT SHOWCASE SLIDER -->
+<section class="carousel-section section-pad" appReveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">SEÇKİN MODELLER</p>
+        <h2 class="section-title">Katalogdan <em>Öne Çıkanlar</em></h2>
+      </div>
+      <a routerLink="/urunler" class="btn btn-navy btn-sm">Tüm Ürünler (40 Model) →</a>
+    </div>
+
+    <div class="carousel-stage">
+      <button
+        type="button"
+        class="side-arrow side-arrow--left"
+        (click)="scrollCarousel('left')"
+        aria-label="Önceki ürünler"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <div class="product-track" #productTrack>
+        <a
+          *ngFor="let p of carouselProducts"
+          routerLink="/urunler"
+          [queryParams]="{ kategori: p.category }"
+          class="slide-product"
+        >
+          <div class="sp-media">
+            <img [src]="p.image" [alt]="p.name" loading="lazy" />
+            <span class="sp-code">Kod: {{ p.code }}</span>
+          </div>
+          <div class="sp-body">
+            <span class="sp-cat">{{ p.categoryLabel }}</span>
+            <h3>{{ p.name }}</h3>
+            <div class="sp-bottom">
+              <span class="sp-size">{{ p.sizes }}</span>
+              <div class="sp-swatches">
+                <span *ngFor="let c of p.colors.slice(0, 4)" [style.backgroundColor]="c"></span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="side-arrow side-arrow--right"
+        (click)="scrollCarousel('right')"
+        aria-label="Sonraki ürünler"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ÜRETİM GÜCÜMÜZ & 5 ADIMLI SÜREÇ -->
+<section class="production-section section-pad" id="uretim" appReveal>
+  <div class="container">
+    <div class="prod-top">
+      <div class="prod-copy">
+        <p class="eyebrow eyebrow--light">ÜRETİM GÜCÜMÜZ</p>
+        <h2 class="section-title section-title--light">Modern Makine Parkuru,<br /><em>Titiz Kalite Kontrol</em></h2>
+        <p class="section-lead section-lead--light">
+          Sultangazi’deki üretim tesisimizde model geliştirmeden kalıp çıkarmaya, dikimden ambalajlamaya
+          kadar her aşamayı kendi uzman ekibimizle yönetiyoruz.
+        </p>
+
+        <div class="prod-stats">
+          <div class="pstat" *ngFor="let s of stats">
+            <strong>{{ s.value }}</strong>
+            <span>{{ s.label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-visual">
+        <img src="assets/images/factory.png" alt="Pamukoğlu Üretim Tesisi" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="prod-steps">
+      <article class="pstep" *ngFor="let step of processSteps">
+        <span class="pstep-num">{{ step.number }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. REFINED MINIMAL CLOSING EDITORIAL BAND -->
+<section class="closing-section section-pad" appReveal>
+  <div class="container closing-inner">
+    <p class="eyebrow">İŞ BİRLİĞİ &amp; ÖZEL ÜRETİM</p>
+    <h2 class="section-title">Yeni koleksiyonunuzu <em>birlikte şekillendirelim.</em></h2>
+    <p class="section-lead">
+      Toptan ürün gruplarımız veya markanıza özel üretim detayları için kataloğumuzu inceleyebilir,
+      ekibimizle doğrudan iletişime geçebilirsiniz.
+    </p>
+    <div class="closing-actions">
+      <a routerLink="/urunler" class="btn btn-navy">Ürün Kataloğunu İncele</a>
+      <a routerLink="/iletisim" class="btn btn-outline-navy">İletişime Geç →</a>
+    </div>
+  </div>
+</section>

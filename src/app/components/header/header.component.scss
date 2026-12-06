@@ -1,0 +1,319 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  margin: 0;
+  padding: 0;
+}
+
+/* Üst Şeffaf Koyu İletişim & Sosyal Şerit */
+.top-strip {
+  background: rgba(6, 15, 27, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(244, 220, 168, 0.2);
+  color: rgba(248, 250, 252, 0.9);
+  height: 50px;
+  overflow: hidden;
+  transition: height 0.3s ease, opacity 0.25s ease, border-width 0.25s ease;
+}
+
+.site-header.scrolled .top-strip {
+  height: 0;
+  opacity: 0;
+  border-bottom: 0;
+}
+
+.top-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  gap: 1.25rem;
+  font-size: 0.88rem;
+}
+
+.top-contacts {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  transition: color 0.2s ease;
+
+  svg {
+    color: var(--gold-bright);
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: var(--gold-light);
+  }
+}
+
+.top-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  a {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(244, 220, 168, 0.2);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+  }
+}
+
+/* Transparan → Kaydırınca Yukarı Tam Yapışan Buzlu Koyu Cam Header */
+.nav-bar {
+  background: linear-gradient(180deg, rgba(6, 15, 27, 0.72) 0%, rgba(6, 15, 27, 0.22) 72%, rgba(6, 15, 27, 0) 100%);
+  transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.scrolled .nav-bar {
+  background: rgba(7, 17, 30, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: rgba(228, 186, 114, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+}
+
+.header-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 124px;
+  padding-block: 6px;
+  gap: 2.5rem;
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.scrolled .header-grid {
+  height: 88px;
+}
+
+.nav-side {
+  display: flex;
+  align-items: center;
+  gap: 2.15rem;
+
+  a {
+    position: relative;
+    font-size: 0.98rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    padding-block: 0.45rem;
+    transition: color 0.25s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background: var(--grad-gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.28s ease;
+    }
+
+    &:hover,
+    &.active {
+      color: var(--gold-light);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+.nav-left {
+  justify-content: flex-end;
+}
+
+.nav-right {
+  justify-content: flex-start;
+}
+
+/* Büyük, Belirgin Ortalanmış Şeffaf Altın Logo */
+.brand-center {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.15rem;
+  transition: transform 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -12px -24px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(228, 186, 114, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: scale(1.04);
+  }
+}
+
+.brand-logo {
+  position: relative;
+  height: 102px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.58));
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.scrolled .brand-logo {
+  height: 74px;
+}
+
+.menu-toggle {
+  display: none;
+  justify-self: end;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(244, 220, 168, 0.34);
+
+  span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--gold-light);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  &.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  &.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+.mobile-drawer {
+  display: none;
+  background: rgba(7, 17, 30, 0.97);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(244, 220, 168, 0.2);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.32s ease, padding 0.32s ease;
+
+  &.open {
+    max-height: 420px;
+    padding: 1rem 1.5rem 1.5rem;
+  }
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  a {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 0.98rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+
+    &.active,
+    &:hover {
+      background: rgba(201, 148, 66, 0.16);
+      color: var(--gold-light);
+    }
+  }
+}
+
+@media (max-width: 1120px) {
+  .header-grid {
+    grid-template-columns: 46px 1fr 46px;
+    gap: 0.5rem;
+    height: 104px;
+  }
+
+  .site-header.scrolled .header-grid {
+    height: 82px;
+  }
+
+  .nav-side {
+    display: none;
+  }
+
+  .brand-center {
+    grid-column: 2;
+  }
+
+  .brand-logo {
+    height: 92px;
+  }
+
+  .site-header.scrolled .brand-logo {
+    height: 68px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    grid-column: 3;
+  }
+
+  .mobile-drawer {
+    display: block;
+  }
+}
+
+@media (max-width: 780px) {
+  .hide-md {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hide-sm {
+    display: none;
+  }
+}

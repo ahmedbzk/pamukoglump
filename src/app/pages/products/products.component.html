@@ -1,0 +1,331 @@
+<!-- RICH GRADIENT PAGE BANNER -->
+<section class="page-banner">
+  <div class="container banner-inner">
+    <div>
+      <nav class="breadcrumb" aria-label="Sayfa yolu">
+        <a routerLink="/">Ana Sayfa</a><span>/</span><span>Ürünler</span>
+      </nav>
+      <p class="eyebrow eyebrow--light">TOPTAN &amp; ÖZEL ÜRETİM KATALOĞU</p>
+      <h1>Tüm <em>Ürünlerimiz</em></h1>
+      <p class="section-lead">
+        Erkek, kadın ve çocuk iç giyim koleksiyonlarımız ile özel kalıp kot pantolon gruplarımızı sol menüden
+        filtreleyip tek tıkla doğrudan WhatsApp teklif alın.
+      </p>
+    </div>
+
+    <div class="banner-cta">
+      <span class="banner-stat"><strong>40</strong> Aktif Model</span>
+      <span class="banner-stat"><strong>5</strong> Ürün Grubu</span>
+    </div>
+  </div>
+</section>
+
+<!-- SIDEBAR + PRODUCT GRID LAYOUT -->
+<section class="section-pad catalog-shell">
+  <div class="container">
+    <!-- Mobile Filter Toggle -->
+    <div class="mobile-filter-bar">
+      <button type="button" class="btn btn-navy btn-sm" (click)="mobileFilterOpen = !mobileFilterOpen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
+        </svg>
+        {{ mobileFilterOpen ? 'Filtreleri Gizle' : 'Filtrele' }}
+        <span *ngIf="activeFilterCount > 0">({{ activeFilterCount }})</span>
+      </button>
+      <span class="mobile-count"><strong>{{ filteredProducts.length }}</strong> ürün</span>
+    </div>
+
+    <div class="catalog-layout">
+      <!-- LEFT COLLAPSIBLE ACCORDION FILTER SIDEBAR -->
+      <aside class="filter-sidebar" [class.mobile-open]="mobileFilterOpen" aria-label="Ürün Filtreleri">
+        <div class="sidebar-header">
+          <div class="sh-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+            <span>Filtreleme</span>
+          </div>
+          <button
+            *ngIf="activeFilterCount > 0"
+            type="button"
+            class="clear-btn"
+            (click)="resetFilters()"
+          >
+            Temizle ({{ activeFilterCount }})
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="sidebar-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="search"
+            [(ngModel)]="searchQuery"
+            placeholder="Kod (001, 166...) veya isim ara"
+            aria-label="Ürün ara"
+          />
+        </div>
+
+        <!-- Accordion 1: Kategoriler -->
+        <div class="accordion-group">
+          <button
+            type="button"
+            class="accordion-trigger"
+            [class.open]="openSections.category"
+            (click)="toggleSection('category')"
+            [attr.aria-expanded]="openSections.category"
+          >
+            <span>
+              Kategoriler
+              <em class="count-dot" *ngIf="selectedCategories.size > 0">{{ selectedCategories.size }}</em>
+            </span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="accordion-body" *ngIf="openSections.category">
+            <label
+              class="check-option"
+              *ngFor="let cat of categories"
+              [class.selected]="selectedCategories.has(cat.id)"
+            >
+              <input
+                type="checkbox"
+                [checked]="selectedCategories.has(cat.id)"
+                (change)="toggleCategory(cat.id)"
+              />
+              <span class="check-box"></span>
+              <span class="opt-label">{{ cat.label }}</span>
+              <span class="opt-count">{{ getCategoryCount(cat.id) }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Accordion 2: Model Tipi -->
+        <div class="accordion-group">
+          <button
+            type="button"
+            class="accordion-trigger"
+            [class.open]="openSections.subType"
+            (click)="toggleSection('subType')"
+            [attr.aria-expanded]="openSections.subType"
+          >
+            <span>
+              Model Tipi
+              <em class="count-dot" *ngIf="selectedSubTypes.size > 0">{{ selectedSubTypes.size }}</em>
+            </span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="accordion-body" *ngIf="openSections.subType">
+            <label
+              class="check-option"
+              *ngFor="let sub of subTypes"
+              [class.selected]="selectedSubTypes.has(sub.id)"
+            >
+              <input
+                type="checkbox"
+                [checked]="selectedSubTypes.has(sub.id)"
+                (change)="toggleSubType(sub.id)"
+              />
+              <span class="check-box"></span>
+              <span class="opt-label">{{ sub.label }}</span>
+              <span class="opt-count">{{ getSubTypeCount(sub.id) }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Accordion 3: Kumaş Yapısı -->
+        <div class="accordion-group">
+          <button
+            type="button"
+            class="accordion-trigger"
+            [class.open]="openSections.fabric"
+            (click)="toggleSection('fabric')"
+            [attr.aria-expanded]="openSections.fabric"
+          >
+            <span>
+              Kumaş Yapısı
+              <em class="count-dot" *ngIf="selectedFabrics.size > 0">{{ selectedFabrics.size }}</em>
+            </span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="accordion-body" *ngIf="openSections.fabric">
+            <label
+              class="check-option"
+              *ngFor="let fab of fabricOptions"
+              [class.selected]="selectedFabrics.has(fab.id)"
+            >
+              <input
+                type="checkbox"
+                [checked]="selectedFabrics.has(fab.id)"
+                (change)="toggleFabric(fab.id)"
+              />
+              <span class="check-box"></span>
+              <span class="opt-label">{{ fab.label }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Accordion 4: Renk Seçenekleri -->
+        <div class="accordion-group">
+          <button
+            type="button"
+            class="accordion-trigger"
+            [class.open]="openSections.color"
+            (click)="toggleSection('color')"
+            [attr.aria-expanded]="openSections.color"
+          >
+            <span>
+              Renk Seçenekleri
+              <em class="count-dot" *ngIf="selectedColors.size > 0">{{ selectedColors.size }}</em>
+            </span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="accordion-body color-filter-grid" *ngIf="openSections.color">
+            <button
+              *ngFor="let col of colorOptions"
+              type="button"
+              class="color-chip"
+              [class.selected]="selectedColors.has(col.id)"
+              (click)="toggleColor(col.id)"
+            >
+              <span class="c-dot" [style.backgroundColor]="col.hex"></span>
+              <span>{{ col.label }}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Quick Support Box -->
+        <div class="sidebar-help">
+          <strong>Aradığınız model özel mi?</strong>
+          <p>Markanıza özel fason veya toptan seri için doğrudan ekibimize yazın.</p>
+          <a [href]="whatsappCustomLink" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+            WhatsApp Destek
+          </a>
+        </div>
+      </aside>
+
+      <!-- RIGHT PRODUCT GRID -->
+      <div class="catalog-main" #catalogTop>
+        <div class="results-header">
+          <p>Toplam <strong>{{ filteredProducts.length }}</strong> ürün gösteriliyor</p>
+          <button *ngIf="activeFilterCount > 0" type="button" class="reset-pill" (click)="resetFilters()">
+            Tüm Filtreleri Sıfırla ✕
+          </button>
+        </div>
+
+        <div class="products-grid" *ngIf="filteredProducts.length > 0; else emptyState">
+          <article class="product-card" *ngFor="let product of filteredProducts">
+            <div class="product-media" (click)="openProduct(product)" role="button" tabindex="0">
+              <img [src]="product.image" [alt]="product.name" loading="lazy" />
+              <span class="code-pill">Kod: {{ product.code }}</span>
+              <span class="badge-pill" *ngIf="product.badge">{{ product.badge }}</span>
+            </div>
+
+            <div class="product-content">
+              <div class="meta-top">
+                <span class="cat-label">{{ product.categoryLabel }}</span>
+                <span class="sub-label">{{ product.subTypeLabel }}</span>
+              </div>
+
+              <h3>{{ product.name }}</h3>
+              <p class="desc">{{ product.description }}</p>
+
+              <div class="specs-mini">
+                <div><span>Kumaş:</span> <strong>{{ product.fabric }}</strong></div>
+                <div><span>Beden:</span> <strong>{{ product.sizes }}</strong></div>
+              </div>
+
+              <div class="colors-row" *ngIf="product.colors.length">
+                <span class="colors-title">Renkler:</span>
+                <div class="swatches">
+                  <span *ngFor="let c of product.colors" class="swatch" [style.backgroundColor]="c"></span>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="btn btn-outline-navy btn-sm" (click)="openProduct(product)">
+                  İncele
+                </button>
+                <a
+                  [href]="getProductWhatsApp(product)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-whatsapp btn-sm"
+                >
+                  WhatsApp Teklif
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <ng-template #emptyState>
+          <div class="empty-box">
+            <h3>Seçtiğiniz filtrelere uygun ürün bulunamadı.</h3>
+            <p>Filtreleri sıfırlayarak tüm iç giyim ve kot pantolon modellerimizi görüntüleyebilirsiniz.</p>
+            <button type="button" class="btn btn-navy btn-sm" (click)="resetFilters()">
+              Tüm Ürünleri Göster
+            </button>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-backdrop" *ngIf="activeProduct" (click)="closeProduct()" role="dialog" aria-modal="true">
+  <div class="product-modal" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-close" (click)="closeProduct()" aria-label="Kapat">✕</button>
+    <div class="modal-grid">
+      <div class="modal-media">
+        <img [src]="activeProduct.image" [alt]="activeProduct.name" />
+        <span class="modal-code">Kod: {{ activeProduct.code }}</span>
+      </div>
+      <div class="modal-body">
+        <span class="cat-label">{{ activeProduct.categoryLabel }} · {{ activeProduct.subTypeLabel }}</span>
+        <h2>{{ activeProduct.name }}</h2>
+        <p class="modal-desc">{{ activeProduct.description }}</p>
+
+        <div class="modal-specs">
+          <div class="ms-row"><span>Ürün Kodu</span><strong>{{ activeProduct.code }}</strong></div>
+          <div class="ms-row"><span>Kumaş Yapısı</span><strong>{{ activeProduct.fabric }}</strong></div>
+          <div class="ms-row"><span>Beden Aralığı</span><strong>{{ activeProduct.sizes }}</strong></div>
+          <div class="ms-row">
+            <span>Renk Seçenekleri</span>
+            <div class="swatches">
+              <span *ngFor="let c of activeProduct.colors" class="swatch swatch--lg" [style.backgroundColor]="c"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a
+            [href]="getProductWhatsApp(activeProduct)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
+          >
+            WhatsApp ile Fiyat İste
+          </a>
+          <a [href]="company.phoneHref" class="btn btn-navy">
+            Ara: {{ company.phoneDisplay }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
