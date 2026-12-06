@@ -14,6 +14,7 @@ export class V2ShellComponent {
   company = COMPANY_INFO;
   currentYear = new Date().getFullYear();
   isScrolled = false;
+  showScrollTop = false;
   mobileOpen = false;
   fabOpen = false;
 
@@ -27,6 +28,13 @@ export class V2ShellComponent {
   onScroll(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.isScrolled = window.scrollY > 24;
+      this.showScrollTop = window.scrollY > 420;
+    }
+  }
+
+  scrollToTop(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
